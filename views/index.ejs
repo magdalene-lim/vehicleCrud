@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle List</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Vehicle Rentals</h1>
+
+      <div class="top-bar">
+        <a href="/vehicles/add" class="btn btn-primary">Add Vehicle</a>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Make</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Plate No.</th>
+            <th>Color</th>
+            <th>Daily Rate</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (vehicles.length === 0) { %>
+            <tr>
+              <td colspan="9">No vehicles available.</td>
+            </tr>
+          <% } else { %>
+            <% vehicles.forEach(vehicle => { %>
+              <tr>
+                <td><%= vehicle.id %></td>
+                <td><%= vehicle.make %></td>
+                <td><%= vehicle.model %></td>
+                <td><%= vehicle.year %></td>
+                <td><%= vehicle.plate_number %></td>
+                <td><%= vehicle.color %></td>
+                <td>$<%= Number(vehicle.daily_rate).toFixed(2) %></td>
+                <td><span class="status <%= vehicle.status.toLowerCase().replace(/\s+/g, '-') %>"><%= vehicle.status %></span></td>
+                <td class="actions">
+                  <a href="/vehicles/edit/<%= vehicle.id %>" class="btn btn-small btn-edit">Edit</a>
+                  <a href="/vehicles/delete/<%= vehicle.id %>" class="btn btn-small btn-delete" onclick="return confirm('Delete this vehicle?')">Delete</a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

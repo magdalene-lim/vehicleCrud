@@ -1,0 +1,22 @@
+{
+  "name": "vehicle-crud-app",
+  "version": "1.0.0",
+  "description": "Simple vehicle CRUD app using Express and MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "ejs",
+    "crud"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1"
+  }
+}

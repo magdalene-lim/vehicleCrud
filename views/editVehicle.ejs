@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Vehicle</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container form-container">
+      <h1>Edit Vehicle</h1>
+
+      <form action="/vehicles/edit/<%= vehicle.id %>" method="POST" class="vehicle-form">
+        <div class="form-grid">
+          <div>
+            <label for="make">Make</label>
+            <input type="text" id="make" name="make" value="<%= vehicle.make %>" required />
+          </div>
+
+          <div>
+            <label for="model">Model</label>
+            <input type="text" id="model" name="model" value="<%= vehicle.model %>" required />
+          </div>
+
+          <div>
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" min="2000" max="2100" value="<%= vehicle.year %>" required />
+          </div>
+
+          <div>
+            <label for="plate_number">Plate Number</label>
+            <input type="text" id="plate_number" name="plate_number" value="<%= vehicle.plate_number %>" required />
+          </div>
+
+          <div>
+            <label for="color">Color</label>
+            <input type="text" id="color" name="color" value="<%= vehicle.color %>" required />
+          </div>
+
+          <div>
+            <label for="daily_rate">Daily Rate</label>
+            <input type="number" id="daily_rate" name="daily_rate" min="0" step="0.01" value="<%= vehicle.daily_rate %>" required />
+          </div>
+
+          <div class="full-width">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Available" <%= vehicle.status === 'Available' ? 'selected' : '' %>>Available</option>
+              <option value="Rented" <%= vehicle.status === 'Rented' ? 'selected' : '' %>>Rented</option>
+              <option value="Maintenance" <%= vehicle.status === 'Maintenance' ? 'selected' : '' %>>Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Update Vehicle</button>
+          <a href="/vehicles" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
